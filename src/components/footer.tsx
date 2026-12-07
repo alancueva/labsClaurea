@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
   const secondaryColor = BRAND_COLORS.secondaryBeige;
 
   return (
-    <footer className="py-16 px-4 md:px-8 text-white" style={{ backgroundColor: primaryColor }}>
+    <footer className="py-16 px-4 md:px-8 text-white bg-[#1C2B1E]" >
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#F7E2D0]/30 to-transparent" />
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-20">

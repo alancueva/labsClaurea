@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/navbar2";
+import Navbar from "@/components/navbar3";
 import Footer from "@/components/footer";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.labs-claurea.vercel.app"),
+  metadataBase: new URL("https://labs-claurea.vercel.app"),
   title: {
     default: "Claurea",
     template: "%s | Claurea",
@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     "sin parabenos",
     "cosmética sostenible",
     "ingredientes naturales",
+    "aceite de ricino",
+    "aceite de jojoba",
+    "cuidado facial peru",
   ],
   authors: [{ name: "Claurea Team" }],
   creator: "Claurea",
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
     title: "Claurea | Cosmética Natural y Vegana",
     description:
       "La sinergia perfecta entre naturaleza y ciencia para tu rutina de belleza.",
-    url: "https://www.labs-claurea.vercel.app",
+    url: "https://labs-claurea.vercel.app",
     siteName: "Claurea",
     images: [
       {
