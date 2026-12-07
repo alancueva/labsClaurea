@@ -30,8 +30,8 @@ const BOTANICAL_ACTIVES: BotanicalActive[] = [
   {
     id: 'romero-argan',
     number: 'II',
-    name: 'Extracto de Romero & Argán Puro',
-    latinName: 'Salvia rosmarinus · Argania spinosa',
+    name: 'Extracto de Romero',
+    latinName: 'Salvia rosmarinus',
     target: 'Para Reparación Capilar',
     benefit:
       'Estimula la microcirculación del cuero cabelludo mientras sella la cutícula capilar con vitamina E natural y ácidos grasos esenciales.',
@@ -42,14 +42,14 @@ const BOTANICAL_ACTIVES: BotanicalActive[] = [
   {
     id: 'ceras-karite',
     number: 'III',
-    name: 'Cera de Abeja & Manteca de Karité',
-    latinName: 'Cera alba · Vitellaria paradoxa',
+    name: 'Manteca de cacao, glicerina y mica vegetal',
+    latinName: 'Theobroma cacao',
     target: 'Para Cuidado Labial',
     benefit:
       'Crea una película respirable que retiene la hidratación celular durante horas frente al viento y la sequedad, sin derivados del petróleo.',
     extractionMethod: 'Filtrado artesanal sin blanqueadores químicos',
     imageUrl:
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1000&q=85',
+      '/productos/manteca-de-cacao.png',
   },
 ];
 
