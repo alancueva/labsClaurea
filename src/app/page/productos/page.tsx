@@ -1,4 +1,4 @@
-import ClaureaShop from "@/components/section/productos/claureashop";
+import ClaureaShop from "@/components/section/productos/claurea-shop";
 
 
 export default function Productos(){

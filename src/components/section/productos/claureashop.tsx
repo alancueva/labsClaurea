@@ -28,7 +28,7 @@ interface Product {
 // Colores de marca: Verde (#496F3E), Crema (#F7E2D0), Blanco (#FFFFFF)
 
 
-export default function ClaureaShop() {
+ function ClaureaShop() {
   const { addToCart } = useCart();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -110,8 +110,8 @@ export default function ClaureaShop() {
             <span className="text-[#496F3E] font-serif font-black text-2xl tracking-tighter">CLAUREA</span>
             <span className="text-[10px] tracking-[0.2em] uppercase font-light text-gray-400">Shop Online</span>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => setIsCartOpen(true)}
             className="relative p-2 text-[#496F3E] hover:bg-[#F7E2D0]/50 rounded-full transition-colors"
           >
