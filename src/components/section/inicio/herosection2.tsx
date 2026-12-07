@@ -2,39 +2,59 @@
 import React, { useState, useEffect } from "react";
 import { Search, ArrowRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-interface ProductHighlight {
+interface SearchSuggestion {
   id: string;
+  type: "product" | "article";
   name: string;
-  benefit: string;
+  summary: string;
   category: string;
+  href: string;
+  searchTerms: string[];
 }
 
-const FEATURED_SEARCHES: ProductHighlight[] = [
+const SEARCH_SUGGESTIONS: SearchSuggestion[] = [
   {
-    id: "1",
-    name: "Elixir Botánico Celular",
-    benefit: "Regeneración y luminosidad profunda",
-    category: "Sueros",
+    id: "balsamo-labial",
+    type: "product",
+    name: "Bálsamo Labial Reparador",
+    summary: "Hidratación y reparación para labios secos",
+    category: "Cuidado Labial",
+    href: "/page/productos/balsamo-labial",
+    searchTerms: ["labios", "resequedad", "protección", "cacao"],
   },
   {
-    id: "2",
-    name: "Extracto Puro de Muña & Lavanda",
-    benefit: "Calma y equilibrio neuro-sensorial",
-    category: "Aceites Esenciales",
+    id: "serum-pestanas-cejas",
+    type: "product",
+    name: "Sérum Pestañas y Cejas",
+    summary: "Nutrición y fortaleza para realzar tu mirada",
+    category: "Pestañas y Cejas",
+    href: "/page/productos/serum-pestanas-cejas",
+    searchTerms: ["pestañas", "cejas", "mirada", "ricino", "jojoba"],
   },
   {
-    id: "3",
-    name: "Crema Adaptógena de Altura",
-    benefit: "Barrera protectora antioxidante",
-    category: "Hidratación",
+    id: "serum-reparador-capilar",
+    type: "product",
+    name: "Sérum Reparador Capilar",
+    summary: "Fortalece y revitaliza el cabello y el cuero cabelludo",
+    category: "Cuidado Capilar",
+    href: "/page/productos/serum-reparador-capilar",
+    searchTerms: ["cabello", "cuero cabelludo", "frizz", "romero", "puntas"],
   },
 ];
+
+const normalizeSearchText = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
 export default function HeroSection() {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isSearchFocused, setIsSearchFocused] = useState<boolean>(false);
+  const router = useRouter();
 
   // Detectar scroll para dar soporte sutil a la barra fija superior
   useEffect(() => {
@@ -45,17 +65,40 @@ export default function HeroSection() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const filteredProducts = FEATURED_SEARCHES.filter(
-    (item) =>
-      item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.benefit.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const searchTerms = normalizeSearchText(searchQuery)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const filteredSuggestions = SEARCH_SUGGESTIONS.filter((item) => {
+    const searchableText = normalizeSearchText(
+      [item.name, item.summary, item.category, ...item.searchTerms].join(" "),
+    );
+    return searchTerms.every((term) => searchableText.includes(term));
+  });
+  const exploreButtonLabel =
+    searchTerms.length === 0
+      ? "Ver colección"
+      : filteredSuggestions.length > 0
+        ? "Ver resultado"
+        : "Ir al catálogo";
 
   const handleQuickExplore = (e: React.FormEvent) => {
     e.preventDefault();
+    if (searchTerms.length > 0 && filteredSuggestions[0]) {
+      router.push(filteredSuggestions[0].href);
+      return;
+    }
+
+    if (searchTerms.length > 0) {
+      router.push("/page/productos");
+      return;
+    }
+
     const section = document.getElementById("productos");
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push("/page/productos");
     }
   };
 
@@ -124,14 +167,14 @@ export default function HeroSection() {
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsSearchFocused(false), 180)}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Busca por necesidad: hidratación, calma, sueros..."
+                placeholder="Busca bálsamos, pestañas, cabello..."
                 className="w-full bg-transparent px-3 py-2.5 text-sm text-[#1C2B1E] placeholder-[#5A6E5D]/75 focus:outline-none"
               />
               <button
                 type="submit"
                 className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#1C2B1E] px-6 py-3 text-sm font-medium text-white hover:bg-[#324B35] transition-all duration-300 cursor-pointer"
               >
-                <span>Explorar</span>
+                <span>{exploreButtonLabel}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
@@ -140,33 +183,34 @@ export default function HeroSection() {
             {isSearchFocused && (
               <div className="absolute top-full left-0 right-0 mt-2 rounded-2xl bg-white/98 backdrop-blur-xl p-3 text-left shadow-[0_20px_50px_rgba(22,34,24,0.22)] border border-[#1C2B1E]/15 z-50">
                 <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#5A6E5D]">
-                  Fórmulas Destacadas
+                  Sugerencias
                 </p>
                 <div className="mt-1 space-y-1">
-                  {filteredProducts.length > 0 ? (
-                    filteredProducts.map((prod) => (
-                      <a
-                        key={prod.id}
-                        href="#productos"
+                  {filteredSuggestions.length > 0 ? (
+                    filteredSuggestions.map((suggestion) => (
+                      <Link
+                        key={suggestion.id}
+                        href={suggestion.href}
+                        aria-label={`Ver ${suggestion.type === "article" ? "artículo" : "producto"}: ${suggestion.name}`}
                         className="flex items-center justify-between rounded-xl px-3 py-2 hover:bg-[#F2F4EE] transition-colors"
                       >
                         <div>
                           <p className="text-sm font-medium text-[#1C2B1E]">
-                            {prod.name}
+                            {suggestion.name}
                           </p>
                           <p className="text-xs text-[#5A6E5D]">
-                            {prod.benefit}
+                            {suggestion.summary}
                           </p>
                         </div>
                         <span className="inline-flex items-center gap-1 text-xs font-medium text-[#37533B]">
-                          {prod.category}
+                          {suggestion.category}
                           <ChevronRight className="h-3.5 w-3.5" />
                         </span>
-                      </a>
+                      </Link>
                     ))
                   ) : (
                     <p className="px-3 py-2 text-xs text-[#5A6E5D]">
-                      No hay coincidencias exactas, explora nuestro catálogo
+                      No encontramos coincidencias. Puedes ir al catálogo
                       completo.
                     </p>
                   )}
@@ -201,7 +245,7 @@ export default function HeroSection() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 rounded-2xl border border-white/15 bg-[#162318]/45 backdrop-blur-md px-8 py-5 text-white/95 shadow-lg">
             <div>
               <p className="text-[11px] uppercase tracking-widest text-[#C8DFC6] mb-1">
-                01 · Pureza
+                Pureza
               </p>
               <p className="text-sm font-semibold tracking-tight">
                 100% Botánico & Puro
@@ -213,7 +257,7 @@ export default function HeroSection() {
 
             <div className="sm:border-x sm:border-white/15 sm:px-8">
               <p className="text-[11px] uppercase tracking-widest text-[#C8DFC6] mb-1">
-                02 · Ciencia
+                Ciencia
               </p>
               <p className="text-sm font-semibold tracking-tight">
                 Eficacia Clínicamente Probada
@@ -225,7 +269,7 @@ export default function HeroSection() {
 
             <div>
               <p className="text-[11px] uppercase tracking-widest text-[#C8DFC6] mb-1">
-                03 · Origen
+                Origen
               </p>
               <p className="text-sm font-semibold tracking-tight">
                 Cosecha Ética Sostenible
