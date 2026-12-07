@@ -36,3 +36,14 @@ pnpm dev
 # o
 bun dev
 ```
+
+## SEO y despliegue
+
+El App Router genera `/robots.txt` y `/sitemap.xml` desde `src/app/robots.ts`
+y `src/app/sitemap.ts`. En producción, configura `NEXT_PUBLIC_SITE_URL` con
+el dominio canónico del sitio (por ejemplo, `https://claurea.pe`). Si no se
+define, se usa `https://labs-claurea.vercel.app`.
+
+El sitemap incluye únicamente las páginas y productos existentes. No se
+declaran dirección ni coordenadas comerciales: añádelas al SEO local solo
+cuando la ubicación y el área de atención estén confirmadas.

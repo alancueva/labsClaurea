@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar3";
 import Footer from "@/components/footer";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,58 +18,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://labs-claurea.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Claurea",
     template: "%s | Claurea",
   },
   description:
-    "Descubre la belleza consciente con Claurea. Productos de cosmética natural, veganos y cruelty-free, formulados con precisión química para el cuidado de tu piel.",
+    "Descubre cosmética natural para labios, pestañas y cabello. Fórmulas botánicas de Claurea con ingredientes como cacao, ricino y jojoba.",
   keywords: [
-    "cosmética natural",
-    "cuidado de la piel",
-    "vegano",
-    "cruelty-free",
-    "bálsamo labial",
-    "sérum de pestañas",
-    "sérum capilar",
-    "belleza consciente",
-    "sin parabenos",
-    "cosmética sostenible",
-    "ingredientes naturales",
-    "aceite de ricino",
-    "aceite de jojoba",
-    "cuidado facial peru",
+    "cosmética natural en Perú",
+    "bálsamo labial natural",
+    "sérum para pestañas y cejas",
+    "sérum capilar natural",
+    "cuidado de labios",
+    "ingredientes botánicos",
   ],
-  authors: [{ name: "Claurea Team" }],
+  authors: [{ name: "Claurea" }],
   creator: "Claurea",
   publisher: "Claurea",
   category: "beauty",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "Claurea | Cosmética Natural y Vegana",
-    description:
-      "La sinergia perfecta entre naturaleza y ciencia para tu rutina de belleza.",
-    url: "https://labs-claurea.vercel.app",
     siteName: "Claurea",
     images: [
       {
-        url: "/logo_perfil_claurea.png", // Crea y añade una imagen para redes sociales en tu carpeta /public
-        width: 1200,
-        height: 630,
+        url: "/logo_perfil_claurea.png",
         alt: "Claurea - Cosmética Natural y Vegana",
       },
     ],
-    locale: "es_ES",
+    locale: "es_PE",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Claurea | Cosmética Natural y Vegana",
-    description:
-      "La sinergia perfecta entre naturaleza y ciencia para tu rutina de belleza.",
     images: ["/logo_perfil_claurea.png"],
   },
   robots: {
@@ -97,6 +78,19 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Claurea",
+              url: SITE_URL,
+              logo: absoluteUrl("/logo_perfil_claurea.png"),
+              sameAs: ["https://www.instagram.com/_claurea/"],
+            }),
+          }}
+        />
         <CartProvider>
           <Navbar />
           {children}

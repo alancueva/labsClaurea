@@ -1,4 +1,12 @@
 import React from 'react';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: "Política de privacidad",
+  description:
+    "Consulta cómo Claurea informa sobre la recopilación, el uso y la protección de los datos personales en su sitio web.",
+  path: "/page/politica-de-privacidad",
+});
 
 // Definición de colores para consistencia
 const BRAND_COLORS = {
