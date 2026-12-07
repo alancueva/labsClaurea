@@ -69,7 +69,7 @@ export const CLAUREA_PRODUCTS: ProductDetail[] = [
     slug: 'balsamo-labial',
     title: 'Bálsamo',
     name: 'Bálsamo Labial Reparador',
-    subtitle: 'Ceras puras & manteca de cacao sin refinar',
+    subtitle: 'Hidratan y protegen los labios a profundidad',
     price: 14.0,
     volume: '10 g / 0.35 oz',
     category: 'Cuidado Labial',
@@ -150,9 +150,9 @@ export const CLAUREA_PRODUCTS: ProductDetail[] = [
       packaging: 'Envase reciclable libre de BPA',
     },
     images: [
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1100&q=85',
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1100&q=85',
-      'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1100&q=85',
+      '/productos/lipcare.png',
+      '/productos/Cuidado labial bajo sombras de palmera.png',
+      '/productos/balsamo-sin-tapa.jpeg',
     ],
   },
   {
@@ -163,7 +163,7 @@ export const CLAUREA_PRODUCTS: ProductDetail[] = [
     subtitle: 'Complejo lipídico prensado en frío de alta densidad',
     price: 29.0,
     volume: '10 ml / 0.34 fl. oz',
-    category: 'Ojos y Cejas',
+    category: 'Pestañas y Cejas',
     tag: '100% Vegano',
     shortDescription:
       'Nutrición folicular concentrada para pestañas y cejas. Revitaliza, fortalece y realza tu mirada de forma natural.',
@@ -237,8 +237,8 @@ export const CLAUREA_PRODUCTS: ProductDetail[] = [
       packaging: 'Frasco de vidrio ámbar protector UV',
     },
     images: [
-      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85',
-      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85',
+      '/productos/hidratalash.png',
+      '/productos/Suero Hidratálash bajo sombras botánicas.png',
       'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1100&q=85',
     ],
   },
@@ -323,9 +323,9 @@ export const CLAUREA_PRODUCTS: ProductDetail[] = [
       packaging: 'Gotero de vidrio ámbar con pipeta precisa',
     },
     images: [
-      'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=1100&q=85',
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1100&q=85',
-      'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1100&q=85',
+      '/productos/bioserum-capilar.png',
+      '/productos/BioSerum Capilar en luz natural.png',
+      '/productos/bioserum-con el gotero.jpeg',
     ],
   },
 ];
