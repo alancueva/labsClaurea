@@ -113,7 +113,7 @@ export default function HeroSection() {
         {/* Imagen de Fondo */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2400&q=85"
+            src="/pexels-david-lago-rodriguez-84330347-31969623.jpg"
             alt="Montañas verdes envueltas en niebla natural al amanecer"
             className="h-full w-full object-cover object-center"
           />
