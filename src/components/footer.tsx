@@ -26,7 +26,7 @@ const navigation = {
   botanica: [
     // { name: 'Cosecha Consciente', href: '#harvest' },
     // { name: 'Herbolaria Moderna', href: '#herbs' },
-    { name: 'Aceites y Esencias', href: '/page/aceites-y-esencias' },
+    { name: 'Ingredientes', href: '/page/ingredientes' },
     // { name: 'Cuidado de la Tierra', href: '#earth-care' },
   ],
   comunidad: [
