@@ -383,10 +383,10 @@ export default function AcercaDe() {
             </a>
 
             <a
-              href="/#formulas"
+              href="/page/ingredientes"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#1C2B1E]/20 px-7 py-4 text-sm font-medium text-[#1C2B1E] hover:bg-white/70 transition-colors"
             >
-              <span>Conocer nuestras fórmulas</span>
+              <span>Conoce Nuestros Ingredientes</span>
               <ArrowUpRight className="h-4 w-4 text-[#37533B]" />
             </a>
           </div>
