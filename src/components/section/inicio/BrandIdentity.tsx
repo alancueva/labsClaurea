@@ -1,9 +1,7 @@
-import React from "react";
 
 export default function BrandIdentity() {
-  // En tu proyecto Next.js local puedes volver a cambiar esta ruta a '/hojas-verde-1.jpg'
   const natureImageUrl =
-    "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85";
+    "/productos-juntos.png";
 
   return (
     <section
