@@ -160,11 +160,9 @@ export default function PreguntasFrecuentes() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#1C2B1E]/15 bg-white/65 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#37533B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#37533B]" />
-                <span>Centro de Consultas · Claridad Botánica</span>
-              </div>
-
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#37533B]">
+                Centro de Consultas · Claridad Botánica
+              </span>
               <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#162218] leading-[1.08]">
                 Preguntas{' '}
                 <span
@@ -196,11 +194,10 @@ export default function PreguntasFrecuentes() {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
-                      isActive
+                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all cursor-pointer ${isActive
                         ? 'bg-[#1C2B1E] text-[#F7F6F1]'
                         : 'bg-white/65 text-[#1C2B1E]/80 border border-[#1C2B1E]/12 hover:bg-white'
-                    }`}
+                      }`}
                   >
                     {cat.label}
                   </button>
@@ -258,11 +255,10 @@ export default function PreguntasFrecuentes() {
                   >
                     <div className="flex items-baseline gap-4 sm:gap-6">
                       <span
-                        className={`text-sm italic shrink-0 transition-colors ${
-                          isOpen
+                        className={`text-sm italic shrink-0 transition-colors ${isOpen
                             ? 'text-[#37533B] font-semibold'
                             : 'text-[#243527]/45'
-                        }`}
+                          }`}
                         style={{
                           fontFamily: "'Playfair Display', Georgia, serif",
                         }}
@@ -275,11 +271,10 @@ export default function PreguntasFrecuentes() {
                           {item.categoryLabel}
                         </span>
                         <h2
-                          className={`text-lg sm:text-xl font-medium tracking-tight transition-colors ${
-                            isOpen
+                          className={`text-lg sm:text-xl font-medium tracking-tight transition-colors ${isOpen
                               ? 'text-[#162218]'
                               : 'text-[#1C2B1E]/90 group-hover:text-[#162218]'
-                          }`}
+                            }`}
                         >
                           {item.question}
                         </h2>
@@ -287,16 +282,14 @@ export default function PreguntasFrecuentes() {
                     </div>
 
                     <span
-                      className={`mt-1 sm:mt-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isOpen
+                      className={`mt-1 sm:mt-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isOpen
                           ? 'bg-[#1C2B1E] border-[#1C2B1E] text-[#F7F6F1]'
                           : 'border-[#1C2B1E]/15 text-[#1C2B1E] group-hover:border-[#1C2B1E]/40'
-                      }`}
+                        }`}
                     >
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-300 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`h-4 w-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </span>
                   </button>

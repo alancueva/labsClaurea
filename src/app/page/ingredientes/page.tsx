@@ -448,66 +448,63 @@ export default function HerbarioBotanico({
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#1C2B1E]/15 bg-white/65 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#37533B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#37533B]" />
-                <span>Herbario & Glosario Botánico · 7 Activos Puros</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#37533B]">
+                  Herbario & Glosario Botánico · 7 Activos Puros
+                </span>
+                <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#162218] leading-[1.08]">
+                  Transparencia radical en cada{' '}
+                  <span
+                    className="italic font-normal text-[#37533B]"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    ingrediente.
+                  </span>
+                </h1>
               </div>
 
-              <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#162218] leading-[1.08]">
-                Transparencia radical en cada{' '}
-                <span
-                  className="italic font-normal text-[#37533B]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  ingrediente.
+              <p className="text-base sm:text-lg text-[#243527]/80 max-w-md leading-relaxed">
+                Explora la química, origen y función biológica de los 7 activos
+                botánicos que dan vida a las fórmulas de Claurea.
+              </p>
+            </div>
+
+            {/* Barra de Filtros y Búsqueda */}
+            <div className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#243527]/60 mr-2">
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  Familia:
                 </span>
-              </h1>
-            </div>
+                {categories.map((cat) => {
+                  const isSelected = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`rounded-full px-4 py-2 text-xs font-medium transition-all cursor-pointer ${isSelected
+                          ? 'bg-[#1C2B1E] text-[#F7F6F1]'
+                          : 'bg-white/65 text-[#1C2B1E]/80 border border-[#1C2B1E]/12 hover:bg-white'
+                        }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <p className="text-base sm:text-lg text-[#243527]/80 max-w-md leading-relaxed">
-              Explora la química, origen y función biológica de los 7 activos
-              botánicos que dan vida a las fórmulas de Claurea.
-            </p>
-          </div>
-
-          {/* Barra de Filtros y Búsqueda */}
-          <div className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#243527]/60 mr-2">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Familia:
-              </span>
-              {categories.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1C2B1E] text-[#F7F6F1]'
-                        : 'bg-white/65 text-[#1C2B1E]/80 border border-[#1C2B1E]/12 hover:bg-white'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="relative w-full md:w-72">
-              <Search className="h-4 w-4 text-[#37533B] absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar activo o beneficio..."
-                className="w-full rounded-full bg-white/80 border border-[#1C2B1E]/15 pl-10 pr-4 py-2 text-xs text-[#1C2B1E] placeholder-[#243527]/55 focus:outline-none focus:ring-2 focus:ring-[#37533B]/30"
-              />
+              <div className="relative w-full md:w-72">
+                <Search className="h-4 w-4 text-[#37533B] absolute left-4 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar activo o beneficio..."
+                  className="w-full rounded-full bg-white/80 border border-[#1C2B1E]/15 pl-10 pr-4 py-2 text-xs text-[#1C2B1E] placeholder-[#243527]/55 focus:outline-none focus:ring-2 focus:ring-[#37533B]/30"
+                />
+              </div>
             </div>
           </div>
-        </div>
       </header>
 
       {/* =====================================================================
@@ -548,19 +545,17 @@ export default function HerbarioBotanico({
                         setActiveId(item.id);
                       }
                     }}
-                    className={`py-6 px-4 transition-all cursor-pointer flex items-start justify-between gap-4 ${
-                      isSelected
+                    className={`py-6 px-4 transition-all cursor-pointer flex items-start justify-between gap-4 ${isSelected
                         ? 'bg-[#EFECE3] rounded-2xl my-1 border-transparent'
                         : 'hover:bg-white/45'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-baseline gap-4">
                       <span
-                        className={`text-sm italic ${
-                          isSelected
+                        className={`text-sm italic ${isSelected
                             ? 'text-[#37533B] font-semibold'
                             : 'text-[#243527]/45'
-                        }`}
+                          }`}
                         style={{
                           fontFamily: "'Playfair Display', Georgia, serif",
                         }}
@@ -589,11 +584,10 @@ export default function HerbarioBotanico({
                     </div>
 
                     <ArrowUpRight
-                      className={`h-5 w-5 shrink-0 transition-transform ${
-                        isSelected
+                      className={`h-5 w-5 shrink-0 transition-transform ${isSelected
                           ? 'text-[#1C2B1E] translate-x-0.5 -translate-y-0.5'
                           : 'text-[#1C2B1E]/30'
-                      }`}
+                        }`}
                     />
                   </div>
                 );
