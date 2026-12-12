@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import Link from 'next/link';
 
 interface BotanicalActive {
   id: string;
@@ -67,7 +68,7 @@ export default function FormulasSection() {
         <div className="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between border-b border-white/15 pb-8 gap-6">
           <div className="max-w-2xl">
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8DFC6]">
-              Fórmulas & Alquimia Limpia
+              Ingredientes & Alquimia Limpia
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#F7F6F1] leading-[1.12]">
               La química detrás de cada gota{' '}
@@ -205,12 +206,12 @@ export default function FormulasSection() {
                       {currentActive.name}
                     </p>
                   </div>
-                  <a
-                    href="#productos"
+                  <Link
+                    href="/page/ingredientes"
                     className="shrink-0 rounded-full bg-[#F7F6F1] px-4 py-2 text-xs font-medium text-[#1C2B1E] hover:bg-[#C8DFC6] transition-colors"
                   >
-                    Ver fórmula
-                  </a>
+                    Ver Ingredientes
+                  </Link>
                 </div>
               </div>
             </div>
