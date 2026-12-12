@@ -229,12 +229,12 @@ export default function HeroSection() {
             Ver todos los productos
             </Link>
             <span className="text-[#1C2B1E]/30">•</span>
-            <a
-              href="#acerca"
+            <Link
+              href="/page/sabiduria-ancestral"
               className="underline decoration-[#F7F6F1]/90 underline-offset-4 hover:text-[#1C2B1E] transition-colors"
             >
               Conoce nuestra sabiduria ancestral
-            </a>
+            </Link>
           </div>
         </div>
 
