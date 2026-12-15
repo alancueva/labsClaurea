@@ -12,6 +12,7 @@ import {
 // En tu proyecto Next.js local, descomenta la siguiente línea para conectar tu carrito:
 import { useCart } from '@/context/CartContext';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface Product {
   id: number;
@@ -247,9 +248,11 @@ export default function ClaureaShop() {
                       aria-label={`Ver detalles de ${product.name}`}
                       className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#EAE8DF] cursor-pointer mb-6"
                     >
-                      <img
+                      <Image
                         src={product.imageUrl}
                         alt={product.name}
+                        fill
+                        sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) calc((100vw - 8.5rem) / 2), (max-width: 1279px) calc((100vw - 11rem) / 3), 368px"
                         loading="lazy"
                         className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
