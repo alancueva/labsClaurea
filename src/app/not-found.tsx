@@ -75,7 +75,7 @@ export default function NotFound() {
               Sérum Pestañas & Cejas
             </a>
             <a
-              href="/page/acerca"
+              href="/page/acerca-de"
               className="hover:text-[#1C2B1E] underline decoration-[#1C2B1E]/25 underline-offset-4 transition-colors"
             >
               Nuestra Historia
