@@ -1,148 +1,212 @@
-import React from 'react';
+'use client';
+
+import { Instagram, ArrowUpRight } from 'lucide-react';
+
 import { IconoClaureasimple } from './icons/logo-claurea';
 import Link from 'next/link';
-import {
-  Instagram,
-  Facebook,
-  Twitter,
-  Leaf,
-  Sparkles,
-  ShieldCheck,
-  MapPin,
-  ArrowUpRight,
-  Droplets,
-  Wind
-} from 'lucide-react';
 
-// Definición de colores para consistencia
-const BRAND_COLORS = {
-  primaryGreen: '#496F3E',
-  secondaryBeige: '#F7E2D0',
-};
+interface FooterLink {
+  name: string;
+  href: string;
+}
 
+interface FooterPillar {
+  index: string;
+  title: string;
+  desc: string;
+}
 
-
-const navigation = {
+const NAVIGATION: {
+  botanica: FooterLink[];
+  comunidad: FooterLink[];
+} = {
   botanica: [
-    // { name: 'Cosecha Consciente', href: '#harvest' },
-    // { name: 'Herbolaria Moderna', href: '#herbs' },
+    { name: 'Productos', href: '/page/productos' },
     { name: 'Ingredientes', href: '/page/ingredientes' },
-    // { name: 'Cuidado de la Tierra', href: '#earth-care' },
+    { name: 'Sabiduría ancestral', href: '/page/sabiduria-ancestral' },
+    { name: 'Acerca de Claurea', href: '/page/acerca-de' },
   ],
   comunidad: [
-    // { name: 'Encuentra un Refugio', href: '#locations' },
-    // { name: 'Talleres de Bienestar', href: '#workshops' },
     { name: 'Preguntas Frecuentes', href: '/page/preguntas-frecuentes' },
-  ]
+    { name: 'Política de Privacidad', href: '/page/politica-de-privacidad' },
+    { name: 'Términos y Condiciones', href: '/page/terminos-y-condiciones' },
+  ],
 };
 
-const pillars = [
-  { icon: <Leaf size={20} />, title: "Origen Ético", desc: "Respetamos los ciclos de la naturaleza y sus productores." },
-  { icon: <Droplets size={20} />, title: "Pureza Total", desc: "Sin aditivos químicos. Solo ingredientes en su estado puro." },
-  { icon: <ShieldCheck size={20} />, title: "Sostenible", desc: "Empaques biodegradables que regresan a la tierra." },
-  { icon: <Wind size={20} />, title: "Biodiversidad", desc: "Protegemos los ecosistemas donde nace Claurea." }
+const PILLARS: FooterPillar[] = [
+  {
+    index: '01',
+    title: 'Origen Seleccionado',
+    desc: 'Ingredientes de origen botánico elegidos con trazabilidad conocida.',
+  },
+  {
+    index: '02',
+    title: 'Pureza de Fórmula',
+    desc: 'Sin parabenos, siliconas, petrolatos ni fragancias sintéticas.',
+  },
+  {
+    index: '03',
+    title: 'Envases Reciclables',
+    desc: 'PET reciclable y vidrio ámbar pensados para cuidar cada lote.',
+  },
+  {
+    index: '04',
+    title: 'Lotes Pequeños',
+    desc: 'La tradición enseña, la ciencia afina en partidas frescas.',
+  },
 ];
-const Footer: React.FC = () => {
-  const primaryColor = BRAND_COLORS.primaryGreen;
-  const secondaryColor = BRAND_COLORS.secondaryBeige;
+
+/**
+ * Pie de página editorial de Claurea (Organic Editorial Luxury).
+ */
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-16 px-4 md:px-8 text-white bg-[#1C2B1E]" >
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#F7E2D0]/30 to-transparent" />
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-20">
+    <footer
+      id="contacto"
+      className="relative bg-[#1C2B1E] text-[#F7F6F1] border-t border-white/12 selection:bg-[#C8DFC6] selection:text-[#1C2B1E]"
+    >
+      {/* Línea superior sutil */}
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#C8DFC6]/35 to-transparent" />
 
+      <div className="mx-auto max-w-7xl px-6 md:px-12 pt-20 pb-12 md:pt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 pb-16 border-b border-white/12">
           {/* Bloque 1: Identidad y Manifiesto (4 cols) */}
-          <div className="lg:col-span-4 space-y-8 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="group cursor-pointer">
-              <IconoClaureasimple className="h-35 w-auto transition-transform duration-700 group-hover:rotate-12" style={{ color: BRAND_COLORS.secondaryBeige }} />
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-serif italic text-white">Naturaleza en cada gota.</h3>
-              <p className="text-base font-light leading-relaxed max-w-sm" style={{ color: BRAND_COLORS.secondaryBeige }}>
-                Creamos puentes entre la sabiduría de la tierra y tu bienestar diario a través de productos 100% naturales.
+          <div className="lg:col-span-4 space-y-6">
+            {/* En tu proyecto Next.js puedes colocar aquí <IconoClaureasimple className="h-14 w-auto text-[#C8DFC6]" /> */}
+            <Link href="/" className="inline-flex items-baseline gap-1.5 group focus:outline-none"
+              aria-label="Claurea Inicio">
+              <IconoClaureasimple className="h-40
+               w-auto text-[#F7E2D0] hover:text-[#496F3E] transition-all duration-500" />
+
+            </Link>
+            <div className="space-y-3">
+              <p
+                className="text-xl italic text-[#C8DFC6]"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                Naturaleza en cada gota.
+              </p>
+              <p className="text-sm leading-relaxed text-[#F7F6F1]/75 max-w-sm">
+                Creamos puentes entre la sabiduría de la tierra y tu bienestar
+                diario a través de fórmulas botánicas afinadas con química
+                limpia.
               </p>
             </div>
-            <div className="flex gap-4 pt-4">
-              {[
-                { icon: <Instagram size={20} />, label: 'Instagram', href:'https://www.instagram.com/_claurea/' },
-                // { icon: <Facebook size={20} />, label: 'Facebook' },
-                // { icon: <Twitter size={20} />, label: 'Twitter' }
-              ].map((social, i) => (
-                <a key={i} href={social.href} aria-label={social.label} className="p-3 rounded-full border border-[#F7E2D0]/20 text-[#F7E2D0] hover:bg-[#F7E2D0] hover:text-[#496F3E] transition-all duration-500">
-                  {social.icon}
-                </a>
-              ))}
+
+            <div className="pt-2">
+              <a
+                href="https://www.instagram.com/_claurea/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Claurea"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-4 py-2.5 text-xs font-medium text-[#F7F6F1] hover:bg-[#F7F6F1] hover:text-[#1C2B1E] transition-colors duration-300"
+              >
+                <Instagram className="h-4 w-4 stroke-[1.7]" />
+                <span>@_claurea</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-75" />
+              </a>
             </div>
           </div>
 
-          {/* Bloque 2: Compromiso Claurea (4 cols) - Expandido y Detallado */}
-          <div className="lg:col-span-4 space-y-8">
-            <h4 className="text-xs uppercase tracking-[0.4em] font-bold opacity-60" style={{ color: BRAND_COLORS.secondaryBeige }}>
+          {/* Bloque 2: Compromiso Claurea numerado (4 cols) */}
+          <div className="lg:col-span-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8DFC6] mb-6">
               Compromiso Claurea
             </h4>
-            <div className="grid grid-cols-1 gap-8">
-              {pillars.map((pillar, i) => (
-                <div key={i} className="flex items-start gap-5 group">
-                  <div className="mt-1 p-2.5 rounded-full bg-white/5 text-[#F7E2D0] group-hover:bg-[#F7E2D0] group-hover:text-[#496F3E] transition-all duration-500 shadow-inner">
-                    {pillar.icon}
-                  </div>
-                  <div className="space-y-1">
-                    <h5 className="font-semibold text-white text-base group-hover:translate-x-1 transition-transform duration-300">{pillar.title}</h5>
-                    <p className="text-sm leading-snug opacity-70 text-white font-light">{pillar.desc}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+              {PILLARS.map((pillar) => (
+                <div
+                  key={pillar.index}
+                  className="flex items-baseline gap-3.5 pb-4 border-b border-white/10 last:border-b-0 last:pb-0"
+                >
+                  <span
+                    className="text-xs italic text-[#C8DFC6] shrink-0"
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                    }}
+                  >
+                    —
+                  </span>
+                  <div>
+                    <h5 className="text-sm font-medium text-white">
+                      {pillar.title}
+                    </h5>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#F7F6F1]/65">
+                      {pillar.desc}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Bloque 3: Navegación Natural (4 cols) */}
+          {/* Bloque 3: Navegación Botánica y Legal (4 cols) */}
           <div className="lg:col-span-4 grid grid-cols-2 gap-8">
-            <div className="space-y-8">
-              <h4 className="text-xs uppercase tracking-[0.4em] font-bold opacity-60" style={{ color: BRAND_COLORS.secondaryBeige }}>
+            <div>
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8DFC6] mb-6">
                 Botánica
               </h4>
-              <ul className="space-y-5">
-                {navigation.botanica.map((item) => (
+              <ul className="space-y-3.5">
+                {NAVIGATION.botanica.map((item) => (
                   <li key={item.name}>
-                    <a href={item.href} className="text-sm text-white/60 hover:text-white flex items-center group gap-2 transition-colors">
-                      <span className="w-0 group-hover:w-2 h-px bg-[#F7E2D0] transition-all duration-300"></span>
-                      {item.name}
-                    </a>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-[#F7F6F1]/75 hover:text-white inline-flex items-center gap-2 group transition-colors"
+                    >
+                      <span className="w-0 group-hover:w-2.5 h-px bg-[#C8DFC6] transition-all duration-300" />
+                      <span>{item.name}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="space-y-8">
-              <h4 className="text-xs uppercase tracking-[0.4em] font-bold opacity-60" style={{ color: BRAND_COLORS.secondaryBeige }}>
+
+            <div>
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8DFC6] mb-6">
                 Conexión
               </h4>
-              <ul className="space-y-5">
-                {navigation.comunidad.map((item) => (
+              <ul className="space-y-3.5">
+                {NAVIGATION.comunidad.map((item) => (
                   <li key={item.name}>
-                    <a href={item.href} className="text-sm text-white/60 hover:text-white flex items-center group gap-2 transition-colors">
-                      <span className="w-0 group-hover:w-2 h-px bg-[#F7E2D0] transition-all duration-300"></span>
-                      {item.name}
-                    </a>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-[#F7F6F1]/75 hover:text-white inline-flex items-center gap-2 group transition-colors"
+                    >
+                      <span className="w-0 group-hover:w-2.5 h-px bg-[#C8DFC6] transition-all duration-300" />
+                      <span>{item.name}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
+        </div>
 
+        {/* Barra inferior: Derechos de autor + Enlaces legales */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F6F1]/65">
+          <p>© {currentYear} Claurea. Todos los derechos reservados.</p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              href="/page/politica-de-privacidad"
+              className="hover:text-[#C8DFC6] underline decoration-white/20 underline-offset-4 transition-colors"
+            >
+              Política de Privacidad
+            </Link>
+            <span className="text-white/25" aria-hidden="true">
+              ·
+            </span>
+            <Link
+              href="/page/terminos-y-condiciones"
+              className="hover:text-[#C8DFC6] underline decoration-white/20 underline-offset-4 transition-colors"
+            >
+              Términos y Condiciones
+            </Link>
+          </div>
         </div>
       </div>
-
-      {/* Derechos de Autor y Legal */}
-      <div className="text-center text-sm border-t-1 border-[#F7E2D0]" style={{ color: secondaryColor }}>
-        <p className='mt-5'>© {new Date().getFullYear()} Claurea. Todos los derechos reservados.</p>
-        <p className="mt-1">
-          {/* <Link href="/page/politica-de-privacidad" className="hover:underline">Política de Privacidad</Link> |
-          <a href="#terms" className="hover:underline ml-2">Términos y Condiciones</a> */}
-        </p>
-      </div>
-    </footer >
+    </footer>
   );
-};
-
-export default Footer;
+}
