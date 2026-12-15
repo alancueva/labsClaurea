@@ -233,7 +233,7 @@ export default function HeroSection() {
               href="/page/sabiduria-ancestral"
               className="underline decoration-[#F7F6F1]/90 underline-offset-4 hover:text-[#1C2B1E] transition-colors"
             >
-              Conoce nuestra sabiduria ancestral
+              Conoce nuestra sabiduría ancestral
             </Link>
           </div>
         </div>

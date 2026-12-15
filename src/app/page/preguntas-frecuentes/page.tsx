@@ -79,6 +79,25 @@ const FAQ_DATA: FAQItem[] = [
       'El Bálsamo Labial Reparador es completamente seguro durante todas las etapas. En el caso de los sérums que contienen esencia u oleato de romero, recomendamos consultar previamente con tu médico tratante antes de incorporarlos a tu rutina.',
   },
 
+  {
+    id: 'bioserum-cuero-cabelludo-hongo',
+    category: 'formulas',
+    categoryLabel: 'Fórmulas & Seguridad',
+    question:
+      '¿El Sérum Reparador Capilar (Biosérum) se puede aplicar en un cuero cabelludo con hongos, irritación o comezón?',
+    answer:
+      'No recomendamos aplicarlo sobre un cuero cabelludo con infección por hongos activa, heridas abiertas, irritación intensa o comezón persistente. Aunque contiene romero y aceites botánicos, los aceites vegetales pueden servir de sustrato para microorganismos como Malassezia o agravar un cuadro inflamatorio. Trata primero la afección con un dermatólogo y, una vez recuperada la piel, incorpóralo de forma gradual.',
+  },
+  {
+    id: 'hidratalash-contacto-ocular',
+    category: 'uso',
+    categoryLabel: 'Ritual de Uso',
+    question:
+      '¿Qué pasa si el Sérum de Pestañas y Cejas (Hidratalash) me cae dentro del ojo al aplicarlo?',
+    answer:
+      'Al ser una fórmula oleosa sin prostaglandinas sintéticas, suele generar visión borrosa temporal o una leve molestia por la película de aceite, pero no contiene hormonas irritantes. Si ocurre, no frotes el ojo: enjuaga suavemente con abundante agua limpia o suero fisiológico estéril y retira el exceso por fuera con un paño limpio. Si el ardor o enrojecimiento persiste, suspende su uso y consulta con un oftalmólogo.',
+  },
+
   // --- RITUAL DE USO ---
   {
     id: 'uso-serum-capilar',
